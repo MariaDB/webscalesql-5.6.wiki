@@ -9,7 +9,11 @@ create table t1 (
   col1 int,
   ...
   INDEX (col1) COMMENT 'column_family_name'
+  ...
+) engine=rocksdb;
 ```
+
+If no Column Family is specified for an index, then the index is put into the default Column Family which is always named ``default``.
 
 # Specifying Column Family parameters
 One can run RocksDB with different parameters for column families.
