@@ -1,5 +1,8 @@
 This is documentation about how RocksDB Storage Engine supports RocksDB's Column Families.
 
+* auto-gen TOC:
+{:toc}
+
 # Assigning indexes to Column Families
 
 Each index can be assigned a column family. Column Family is specified in the COMMENT field of the index:
