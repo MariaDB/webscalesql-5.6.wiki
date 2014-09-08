@@ -12,11 +12,23 @@ create table t1 (
 ```
 
 # Specifying Column Family parameters
-RocksDB supports different parameters for column families.
+One can run RocksDB with different parameters for column families.
 At the moment, RocksDB-SE allows to specify these per-column family options:
 * write_buffer_size
 * target_file_size_base
 
+One can specify these parameters by setting their appropriate options in my.cnf:
+* ``rocksdb-write-buffer-size=VALUE``
+* ``rocksdb-file-size-base=VALUE``
+
+If VALUE is a single number, it is applied to the default column family. It is also possible to specify values for each column family:
+```
+rocksdb-write-buffer-size='cf1=value1,cf2=value2,cfN=value3'
+```
+
+Note that specifying ``cf1=value1`` will not cause Column Family ``cf`` to be created. It will be created as soon as there is an index that is using it.
+
+If a Column Family is not listed, its settings will be inherited from the default Column Family.
 
 # Listing column families
 TODO
@@ -28,5 +40,4 @@ Column families are created on demand. That is, when one creates a table with ``
 At the moment, the only place that stores information about which indexes are in which column families is the COMMENT field in table definitions.
 
 There is currently no way to delete a column family. One may drop all indexes that use the column family, but this will not cause the column family to be dropped.
-
 
