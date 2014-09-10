@@ -57,7 +57,8 @@ When a Column Family is created, its parameters are also printed into server std
 ```
 
 # Listing column families
-TODO
+There is currently no way.  ``SHOW ENGINE ROCKSDB STATUS`` lists RocksDB's "Live files" which gives some idea of what column families are there, but it's an indirect observation.
+
 # Implementation details
 
 Column families are created on demand. That is, when one creates a table with ``INDEX(...) COMMENT 'cf_name'``, RocksDB-SE will check whether column family named ``cf_name`` exists, and if not, column family will be created.
