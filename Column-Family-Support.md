@@ -32,11 +32,32 @@ rocksdb-write-buffer-size='cf1=value1,cf2=value2,cfN=value3'
 
 Note that specifying ``cf1=value1`` will not cause Column Family ``cf`` to be created. It will be created as soon as there is an index that is using it.
 
-If a Column Family is not listed, its settings will be inherited from the default Column Family.
+If a Column Family is not listed, its settings will be inherited from the ``default`` Column Family.
+
+## Checking Column Family settings
+At start, RocksDB-SE prints to server stderr messages like this:
+```
+  2014-09-10 14:47:38 31079 [Note] RocksDB: Column Families at start:
+  2014-09-10 14:47:38 31079 [Note]   cf=default
+  2014-09-10 14:47:38 31079 [Note]     write_buffer_size=4194304
+  2014-09-10 14:47:38 31079 [Note]     target_file_size_base=2097152
+  2014-09-10 14:47:38 31079 [Note]   cf=cf1
+  2014-09-10 14:47:38 31079 [Note]     write_buffer_size=10000
+  2014-09-10 14:47:38 31079 [Note]     target_file_size_base=2097152
+  2014-09-10 14:47:38 31079 [Note]   cf=cf3
+  2014-09-10 14:47:38 31079 [Note]     write_buffer_size=3000000
+  2014-09-10 14:47:38 31079 [Note]     target_file_size_base=2097152
+```
+
+When a Column Family is created, its parameters are also printed into server stderr:
+```
+  2014-09-10 14:47:19 31052 [Note] RocksDB: creating column family cf3
+  2014-09-10 14:47:19 31052 [Note]     write_buffer_size=3000000
+  2014-09-10 14:47:19 31052 [Note]     target_file_size_base=2097152
+```
 
 # Listing column families
 TODO
-
 # Implementation details
 
 Column families are created on demand. That is, when one creates a table with ``INDEX(...) COMMENT 'cf_name'``, RocksDB-SE will check whether column family named ``cf_name`` exists, and if not, column family will be created.
