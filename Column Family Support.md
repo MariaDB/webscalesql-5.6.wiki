@@ -27,10 +27,10 @@ One can specify these parameters by setting their appropriate options in my.cnf:
 
 If VALUE is a single number, it is applied to the default column family. It is also possible to specify values for each column family:
 ```
-rocksdb-write-buffer-size='cf1=value1,cf2=value2,cfN=value3'
+rocksdb-write-buffer-size='cf1:value1,cf2:value2,cfN:valueN'
 ```
 
-Note that specifying ``cf1=value1`` will not cause Column Family ``cf`` to be created. It will be created as soon as there is an index that is using it.
+Note that specifying ``cf1:value1`` will not cause Column Family ``cf`` to be created. It will be created as soon as there is an index that is using it.
 
 If a Column Family is not listed, its settings will be inherited from the ``default`` Column Family.
 
