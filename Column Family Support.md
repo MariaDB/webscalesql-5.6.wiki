@@ -15,6 +15,13 @@ create table t1 (
 
 If no Column Family is specified for an index, then the index is put into the default Column Family which is always named ``default``.
 
+## Per-index column families
+If one wants to put each index into its own column family, it is possible to use a special name ``$per_index_cf`` :
+```
+  INDEX index_name (col1) COMMENT '$per_index_cf'
+```
+This will put the index into a column family named db_name.table_name.index_name. There is a limitation: ALTER TABLE and RENAME TABLE are disallowed for tables that use $per_index_cf.
+
 # Specifying Column Family parameters
 One can run RocksDB with different parameters for column families.
 At the moment, RocksDB-SE allows to specify these per-column family options:
