@@ -60,6 +60,7 @@ This is an extremely rough draft. The following points require much more detail.
 * How are column families managed -- CF per index, per table or many indexes per CF?
 * Keys are encoded as indexid | col1 | col2.
 * Variable length fields in an index are encoded using a control byte every 9th byte. The control byte lists the number of bytes that are used in the 8 bytes that follow.
+* NULL bytes used 1 byte in indexes and 1 bit in the row header 
 * Keys are compared via memcmp. A custom comparator is not needed.
 * How are bloom filters managed and used?
 * use DB::GetApproximateSizes for ha_rocksdb::records_in_range
