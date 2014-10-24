@@ -86,8 +86,9 @@ This is an extremely rough draft. The following points require much more detail.
 * what index is required to support this?
 * is SELECT max(a) FROM TABLE used at process start to get next value for auto-inc columns
 
-## concurrency
+## Concurrency
 * what cursor isolation levels are provided: read committed, repeatable read, serializable?
+* If repeatable-committed is provided are rows locked during an index scan unlocked immediately if row doesn't match other predicates in WHERE clause?
 * is gap or next-key locking used
 * can an INSERT, UPDATE, DELETE statement see committed rows that are more recent than read snapshot used by the transaction
 * Is record locking used to prevent concurrent changes to a record from uncommitted transactions? What is locked -- rows by PK, rows by secondary index key? If rows are locked by PK then the standard pattern is 1) do consistent read to get data and then 2) lock data by PK. Given that the PK columns are in both the secondary and primary indexes this can be done without extra index searches
