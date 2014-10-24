@@ -11,11 +11,11 @@ Other documents have been written to discuss issues or define features for early
 This is an extremely rough draft. The following points require much more detail. I doubt that one huge wiki page is the solution so one problem is to figure out how to use multiple wiki pages. As part of this effort we must also write regression tests to confirm that the behavior works as described:
 * multi-statement transactions (TODO - does pending commit have to fit in the memtable). Transaction sees its own changes prior to commit. See [ms2](https://mariadb.com/kb/en/leveldb-storage-engine-ms2) for max_row_locks.
 * index only scans of secondary indexes
-* * max length of an index key (single or multi-part) is ...
-* * single-part index on (a)
-* * multi-part index on (a,b) or (a,b,c,...)
-* * datatypes for which this is supported include all int-based types, char(n), CHAR(n) COLLATE latin1_bin, VARCHAR(n) COLLATE latin1_bin, possibly support utf8_bin.
-* * charset/collation for which this is supported. What is done for case-insensitive collations as the index must have upper-case version of column values. See ms2 for more details to explain what has been done.
+    max length of an index key (single or multi-part) is ...
+    single-part index on (a)
+    multi-part index on (a,b) or (a,b,c,...)
+    datatypes for which this is supported include all int-based types, char(n), CHAR(n) COLLATE latin1_bin, VARCHAR(n) COLLATE latin1_bin, possibly support utf8_bin.
+    charset/collation for which this is supported. What is done for case-insensitive collations as the index must have upper-case version of column values. See ms2 for more details to explain what has been done.
 * replication - statement or row based?
 * SELECT
 * * when is snapshot vs iterator from RocksDB used?
