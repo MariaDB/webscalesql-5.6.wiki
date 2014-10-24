@@ -3,3 +3,4 @@ This is the place for RocksDB Storage Engine documentation. RocksDB-SE was based
 New features since LevelDB-SE:
 * Efficient space storage for VARCHARs (Issue #11)
 * [[Column-Family-Support]]
+* [[Functional specification]]
