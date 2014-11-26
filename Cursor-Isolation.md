@@ -15,3 +15,14 @@ TODO:
 * Determine what is done for repeatable read when there is a Snapshot isolation write conflict (see below).
 
 # Background
+
+The following briefly explains cursor isolation for Postgres, Oracle and MySQL/InnoDB because all use snapshot isolation, like RocksDB. While there is a standard for isolation levels the standard allows a lot of room for implementations to differ. The following is a good overview for the problem in general:
+* [Database isolation in wikipedia](http://en.wikipedia.org/wiki/Isolation_%28database_systems%29)
+* [Snapshot isolation in wikipedia](http://en.wikipedia.org/wiki/Snapshot_isolation)
+* [Multiversion concurrency control in wikipedia](http://en.wikipedia.org/wiki/Multiversion_concurrency_control)
+* [Hermitage framework for testing weak isolation](http://martin.kleppmann.com/2014/11/25/hermitage-testing-the-i-in-acid.html)
+* [Peter Bailis on Weak Isolation](http://www.bailis.org/blog/understanding-weak-isolation-is-a-serious-problem)
+* [Peter again](http://arxiv.org/pdf/1302.0309.pdf)
+* [Short post on weak isolation](http://www.evanjones.ca/db-isolation-semantics.html)
+* [Critique of ANSI SQL Isolation Levels](http://www.cs.umb.edu/~poneil/iso.pdf)
+
