@@ -6,7 +6,12 @@
 # Features
 * Read committed and repeatable read will be provided.
 * Read committed and repeatable read provide consistent read for SELECT statements via a snapshot per statement for read committed and snapshot per transaction for repeatable read.
-* TODO -- determine whether locking reads use consistent or current reads.
-* Rows matched for locking-reads are locked until commit or rollback. TODO - determine whether early unlock can be done for rows when the row does not match non-index predicates.
+* Rows matched for locking-reads are locked until commit or rollback.
+* When a row is locked by a concurrent transaction the lock attempt will wait until unlock or timeout. With read committed the waiter will re-evaluate the search condition for the row to confirm it still is matched. With repeatable read the behavior has yet to be decided when the row is changed and the waiter will proceed when the row is not changed (for example, the other transaction rolled back).
+
+TODO:
+* Determine whether locking reads use consistent or current reads.
+* Determine whether early unlock can be done for rows when the row does not match non-index predicates.
+* Determine what is done for repeatable read when there is a Snapshot isolation write conflict (see below).
 
 # Background
