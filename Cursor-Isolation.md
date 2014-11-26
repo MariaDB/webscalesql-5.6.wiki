@@ -12,7 +12,7 @@
 TODO:
 * Determine whether locking reads use consistent or current reads.
 * Determine whether early unlock can be done for rows when the row does not match non-index predicates.
-* Determine what is done for repeatable read when there is a Snapshot isolation write conflict (see below).
+* Determine what is done for repeatable read when there is a Snapshot isolation write-conflict (see below).
 
 # Background
 
@@ -57,7 +57,7 @@ Oracle
 * supports read committed and serializable
 * transactions see own changes but statements do not
 * read committed - uses snapshot per statement. Always enforces statement-level read consistency so that a statement sees data from one point in time. Locks rows that are touched by INSERT, UPDATE, DELETE until commit. Blocks on rows locked by concurrent transactions.
-* Documentation is limited for resolving the write conflict described in Snapshot isolation above. The goal for Oracle is to provide a transaction-consistent view to INSERT, UPDATE and DELETE statements. One way it does that is by restarting statements with a snapshot after the commit from concurrent transactions. In the Snapshot isolation example the statement for trxA can be restarted. I have yet to read a description of this in Oracle docs. Is there a limit on the max number of restarts? Are there optimizations to avoid a restart when a row is changed but remains in the rows matched by the WHERE clause?
+* Documentation is limited for resolving the write-conflict described in Snapshot isolation above. The goal for Oracle is to provide a transaction-consistent view to INSERT, UPDATE and DELETE statements. One way it does that is by restarting statements with a snapshot after the commit from concurrent transactions. In the Snapshot isolation example the statement for trxA can be restarted. I have yet to read a description of this in Oracle docs. Is there a limit on the max number of restarts? Are there optimizations to avoid a restart when a row is changed but remains in the rows matched by the WHERE clause?
 * serializable - describe this later (TODO)
 
 PostgreSQL
