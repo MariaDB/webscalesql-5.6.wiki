@@ -7,12 +7,12 @@
 * Read committed and repeatable read will be provided.
 * Read committed and repeatable read provide consistent read for SELECT statements via a snapshot per statement for read committed and snapshot per transaction for repeatable read.
 * Rows matched for locking-reads are locked until commit or rollback. This is pessimistic concurrency control (CC).
-* When a row is locked by a concurrent transaction the lock attempt will wait until unlock or timeout. With read committed the waiter will re-evaluate the search condition for the row to confirm it still is matched. With repeatable read the behavior has yet to be decided when the row is changed and the waiter will proceed when the row is not changed (for example, the other transaction rolled back).
+* For read committed locking reads use the current committed value of a row. When a row is locked by a concurrent transaction the lock attempt will wait until unlock or timeout and the waiter will re-evaluate the search condition for the row to confirm it still is matched.
+* For repeatable read the behavior has yet to be decided when the row is changed after the transaction's snapshot (see write-conflict for Snapshot isolation below). If the transaction waits on a locked row and the locking transaction does a rollback, then the transaction can proceed.
 
 TODO:
 * Determine whether locking reads use consistent or current reads.
 * Determine whether early unlock can be done for rows when the row does not match non-index predicates.
-* Determine what is done for repeatable read when there is a Snapshot isolation write-conflict (see below).
 
 # Background
 
