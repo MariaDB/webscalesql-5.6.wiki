@@ -28,7 +28,7 @@ The following briefly explains cursor isolation for Postgres, Oracle and MySQL/I
 
 ## Anomalies
 
-Anomalies are behaviors that can occur when transactions run concurrently. They are defined with lock-based concurrency control in mind and the first 3 are used to define cursor isolation levels.
+Anomalies are behaviors that can occur when transactions run concurrently. They are defined with lock-based concurrency control (CC) in mind and the first 3 are used to define cursor isolation levels.
 * dirty read - occurs when a transaction reads uncommitted changes from another transaction
 * non-repeatable read - occurs when a row is read more than once during a transaction and doesn’t have the same value for all reads
 * phantom read - occurs when the same query (WHERE clause) is used more than once in a transaction and doesn’t get the same results because rows have been added to or removed from the result set
