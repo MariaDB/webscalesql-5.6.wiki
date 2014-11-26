@@ -40,9 +40,20 @@ Cursor isolation levels are defined in terms of anomalies they allow:
 * read committed - any data read is committed as of the read time. Non-repeatable and phantom reads may occur. Note that for snapshot-based CC the point-in-time is usually fixed via a snapshot at statement start. For lock-based CC the point-in-time is when the cursor reaches that row. 
 * read uncommitted - dirty, non-repeatable and phantom reads may occur
 
+These are some examples of anomalies:
+* [Isolation levels for InnoDB](http://www.percona.com/blog/2012/08/28/differences-between-read-committed-and-repeatable-read-transaction-isolation-levels)
+* [Gap locks for InnoDB](http://www.percona.com/blog/2012/03/27/innodbs-gap-locks)
+* [Races when weak levels are used](https://wiki.postgresql.org/wiki/SSI)
+* [More examples for InnoDB](https://www.adayinthelifeof.nl/2010/12/20/innodb-isolation-levels)
+
+## Implementations
+
 Snapshot isolation is used by Oracle, Postgres and MySQL/InnoDB. The transaction usually operates on a snapshot taken at statement or transaction start. Anomalies occur when rows viewed by insert, update & delete statements have changes committed by concurrent transactions after the snapshot. An example is when trxA gets a snapshot at time 10 and attempts to update a row that has a change committed by trxB at time 11. How this is resolved depends on the vendor and isolation level. Alas, behavior is not standardized. But this is the **write-conflict** for snapshot isolation described below for each of the implementations.
 
 Oracle
+* see the manual [here](http://docs.oracle.com/cd/B12037_01/server.101/b10743/consist.htm), [here](https://docs.oracle.com/cd/E29505_01/server.1111/e25789/consist.htm), and [here](http://docs.oracle.com/cd/E11882_01/server.112/e40540/consist.htm)
+* Restart done so that UPDATE gets consistent result set is [described here](https://asktom.oracle.com/pls/asktom/f?p=100:11:::::P11_QUESTION_ID:11504247549852), [here]
+(http://pages.cs.wisc.edu/~anhai/courses/764-sp07-anhai/oracle.locking.htm), [here](http://books.google.com/books?id=oSKwAAAAQBAJ&pg=RA1-PT60&lpg=RA1-PT60&dq=oracle+retry+statement+isolation+read+committed&source=bl&ots=wPlr23VcFE&sig=z5-D3cRuKa90dIsDckldrzbgMWk&hl=en&sa=X&ei=3tNzVJ_jDIfriQK-qoHADQ&ved=0CDEQ6AEwAw#v=onepage&q=oracle%20retry%20statement%20isolation%20read%20committed&f=false), [here](http://www.justskins.com/forums/single-statement-write-consistency-283465.html), and [in chapter 7]( http://books.google.com/books/about/Expert_Oracle_Database_Architecture_9I_1.html?id=_JVb4S-KcCcC)
 * supports read committed and serializable
 * transactions see own changes but statements do not
 * read committed - uses snapshot per statement. Always enforces statement-level read consistency so that a statement sees data from one point in time. Locks rows that are touched by INSERT, UPDATE, DELETE until commit. Blocks on rows locked by concurrent transactions.
@@ -50,6 +61,7 @@ Oracle
 * serializable - describe this later (TODO)
 
 PostgreSQL
+* see [the manual](http://www.postgresql.org/docs/9.4/static/transaction-iso.html) and [a conference paper on serializable snapshot isolation](http://drkp.net/papers/ssi-vldb12.pdf)
 * supports read committed, repeatable read and serializable
 * transactions see own changes but statements do not
 * read committed - plain SELECT gets snapshot at statement start and can see uncommitted changes from self. UPDATE, DELETE, SELECT FOR {SHARE, UPDATE} behave like SELECT when searching for target rows but also lock rows and block on rows locked by other transactions. When finally able to lock rows the search conditions are re-evaluated if the row was changed to determine whether the row still matches.
@@ -57,6 +69,7 @@ PostgreSQL
 * serializable - uses a new algorithm and appears to be very clever. Describe this later (TODO).
 
 InnoDB
+* see [the manual](http://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-model.html), [details on when locking reads are done](http://dev.mysql.com/doc/refman/5.7/en/innodb-consistent-read.html) and some internal details [on read isolation](https://blogs.oracle.com/mysqlinnodb/entry/repeatable_read_isolation_level_in) and [transaction locks](https://blogs.oracle.com/mysqlinnodb/entry/introduction_to_transaction_locks_in)
 * supports dirty read, read committed, repeatable read and serializable
 * transactions see own changes but statements do not
 * read committed - uses snapshot per statement for plain SELECT. SELECT FOR UPDATE, INSERT, UPDATE, DELETE read current committed values that may be more recent than the snapshot when a concurrent transaction updated them after the snapshot.
