@@ -89,7 +89,7 @@ This is an extremely rough draft. The following points require much more detail.
 * is SELECT max(a) FROM TABLE used at process start to get next value for auto-inc columns
 
 ## Concurrency
-* what cursor isolation levels are provided: read committed, repeatable read, serializable?
+* Read committed and repeatable read cursor isolation will be provided. See [[Cursor Isolation]] for more details.
 * If repeatable-committed is provided are rows locked during an index scan unlocked immediately if row doesn't match other predicates in WHERE clause?
 * is gap or next-key locking used
 * can an INSERT, UPDATE, DELETE statement see committed rows that are more recent than read snapshot used by the transaction
