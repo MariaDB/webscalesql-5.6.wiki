@@ -5,6 +5,7 @@ This describes works to be done soon. Alas some tasks are private at https://git
 # Manageability
 
 * [issue 20 - support my.cnf configuration for RocksDB](https://github.com/MariaDB/webscalesql-5.6/issues/20)
+* [issue 15 - add option to enable sync on commit](https://github.com/MariaDB/webscalesql-5.6/issues/15)
 
 # Monitoring
 
