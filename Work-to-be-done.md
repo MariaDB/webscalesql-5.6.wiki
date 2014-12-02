@@ -1,3 +1,7 @@
+# Overview
+
+This describes works to be done soon. Alas some tasks are private at https://github.com/mariadb-corporation/webscalesql-5.6-rocksdb/issues
+
 # Manageability
 
 * [issue 20 - support my.cnf configuration for RocksDB](https://github.com/MariaDB/webscalesql-5.6/issues/20)
@@ -13,3 +17,4 @@
 * [issue 21 - implement repeatable read](https://github.com/MariaDB/webscalesql-5.6/issues/21)
 * [issue 22 - use compaction filter for DROP TABLE/INDEX](https://github.com/MariaDB/webscalesql-5.6/issues/22)
 * [issue 23 - binlog as source of truth](https://github.com/MariaDB/webscalesql-5.6/issues/23)
+
