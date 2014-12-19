@@ -22,6 +22,9 @@ If one wants to put each index into its own column family, it is possible to use
 ```
 This will put the index into a column family named db_name.table_name.index_name. There is a limitation: ALTER TABLE and RENAME TABLE are disallowed for tables that use $per_index_cf.
 
+## Reverse-ordered column families 
+If efficient execution of ``ORDER BY key DESC LIMIT n`` queries is of top performance, 
+
 # Specifying Column Family parameters
 One can run RocksDB with different parameters for column families.
 At the moment, RocksDB-SE allows to specify these per-column family options:
