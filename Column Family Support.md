@@ -23,10 +23,11 @@ If one wants to put each index into its own column family, it is possible to use
 This will put the index into a column family named db_name.table_name.index_name. There is a limitation: ALTER TABLE and RENAME TABLE are disallowed for tables that use $per_index_cf.
 
 ## Reverse-ordered column families
-If efficient execution of ``ORDER BY key DESC LIMIT n`` has the top priority, then one can use a column family that stores the data in reverse order.  Then, reverse index scan is done using ``rocksdb::Iterator::Next()`` calls, which is more efficient than ``rocksdb::Iterator::Prev()`` calls.
+If efficient execution of ``ORDER BY key DESC LIMIT n`` has the top priority, then one can use a column family that stores data in reverse order. When the data is stored in reverse order, ORDER BY DESC index scan is a forward scan and it is done with ``rocksdb::Iterator::Next()`` calls, which is faster than scanning with ``rocksdb::Iterator::Prev()`` calls.
 
 A column family is reverse-ordered if its name starts with ``rev:``.
 
+(See also: Issue#25).
 # Specifying Column Family parameters
 One can run RocksDB with different parameters for column families.
 At the moment, RocksDB-SE allows to specify these per-column family options:
