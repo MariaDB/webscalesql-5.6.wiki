@@ -50,6 +50,8 @@ These are some examples of anomalies:
 
 Snapshot isolation is used by Oracle, Postgres and MySQL/InnoDB. The transaction usually operates on a snapshot taken at statement or transaction start. Anomalies occur when rows viewed by insert, update & delete statements have changes committed by concurrent transactions after the snapshot. An example is when trxA gets a snapshot at time 10 and attempts to update a row that has a change committed by trxB at time 11. How this is resolved depends on the vendor and isolation level. Alas, behavior is not standardized. But this is the **write-conflict** for snapshot isolation described below for each of the implementations.
 
+TokuDB uses gap locks and [their docs state](https://github.com/Tokutek/tokudb-engine/wiki/Transactions-and-Concurrency) that InnoDB behavior is provided.
+
 Oracle
 * see the manual [here](http://docs.oracle.com/cd/B12037_01/server.101/b10743/consist.htm), [here](https://docs.oracle.com/cd/E29505_01/server.1111/e25789/consist.htm), and [here](http://docs.oracle.com/cd/E11882_01/server.112/e40540/consist.htm)
 * Restart done so that UPDATE gets consistent result set is [described here](https://asktom.oracle.com/pls/asktom/f?p=100:11:::::P11_QUESTION_ID:11504247549852), [here]
