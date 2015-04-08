@@ -52,6 +52,8 @@ Snapshot isolation is used by Oracle, Postgres and MySQL/InnoDB. The transaction
 
 TokuDB uses gap locks and [their docs state](https://github.com/Tokutek/tokudb-engine/wiki/Transactions-and-Concurrency) that InnoDB behavior is provided.
 
+NuoDB [uses different terminology](http://dev.nuodb.com/techblog/isolation-levels-terms-mvcc) but the WRITE_COMMITTED mode is similar to InnoDB REPEABLE_READ in that the WHERE clause for write operations sees changes from commits that came after the snapshot.
+
 Oracle
 * see the manual [here](http://docs.oracle.com/cd/B12037_01/server.101/b10743/consist.htm), [here](https://docs.oracle.com/cd/E29505_01/server.1111/e25789/consist.htm), and [here](http://docs.oracle.com/cd/E11882_01/server.112/e40540/consist.htm)
 * Restart done so that UPDATE gets consistent result set is [described here](https://asktom.oracle.com/pls/asktom/f?p=100:11:::::P11_QUESTION_ID:11504247549852), [here]
